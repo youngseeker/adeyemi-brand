@@ -1,7 +1,5 @@
 ---
 import { externalLinks, footerNavigation, site } from '../../data/site';
-
-const year = new Date().getFullYear();
 ---
 
 <footer class="site-footer">
@@ -30,7 +28,18 @@ const year = new Date().getFullYear();
         </nav>
     </div>
     <div class="site-container site-footer__base">
-        <p>© {year} {site.name}</p>
+        <p>© <span data-current-year>{new Date().getFullYear()}</span> {site.name}</p>
         <p>Based in Nigeria</p>
     </div>
 </footer>
+
+<script>
+    const updateCopyrightYear = () => {
+        document.querySelectorAll<HTMLElement>('[data-current-year]').forEach((element) => {
+            element.textContent = String(new Date().getFullYear());
+        });
+    };
+
+    updateCopyrightYear();
+    document.addEventListener('astro:page-load', updateCopyrightYear);
+</script>

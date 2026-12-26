@@ -9,7 +9,7 @@ export type NowData = {
 };
 
 export const now: NowData = {
-    updatedAt: 'August 2026',
+    updatedAt: 'December 2026',
     categories: [
         {
             label: 'Studying',
@@ -17,7 +17,7 @@ export const now: NowData = {
         },
         {
             label: 'Building',
-            items: ['SCOPE', 'This personal website rebuild'],
+            items: ['SCOPE', 'This personal website rebuild', 'My Student OS'],
         },
         {
             label: 'Learning',

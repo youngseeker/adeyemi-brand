@@ -4,11 +4,11 @@ export type Project = {
     slug: string;
     name: string;
     summary: string;
-    context: string;
+    context?: string;
     contribution: string[];
-    technology: string[];
-    status: ProjectStatus;
-    statusLabel: string;
+    technology?: string[];
+    status?: ProjectStatus;
+    statusLabel?: string;
     period?: string;
     outcome?: string;
     links: {
@@ -108,6 +108,18 @@ export const projects: Project[] = [
         image: { src: '/work/athalia-inn-events.webp', alt: 'Screenshot of the Athalia Inn Events homepage' },
         featured: false,
         order: 5,
+    },
+    {
+        slug: 'maxme-careers-coach',
+        name: 'MaxME Careers Coach',
+        summary: 'A career guidance and personal development platform offering free reflection, practical learning and coaching support.',
+        contribution: [
+            'Turned the product documentation into the website’s structure: planned how pages and resources connect, defined how payments and rule-based logic should work, and applied the brand identity.',
+        ],
+        links: { live: 'https://maxme.info/' },
+        image: { src: '/work/maxme.webp', alt: 'Screenshot of the MaxME Careers Coach homepage' },
+        featured: false,
+        order: 6,
     },
 ];
 

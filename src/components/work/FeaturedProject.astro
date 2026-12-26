@@ -10,7 +10,7 @@ const hostname = project.links.live ? new URL(project.links.live).hostname.repla
 <article class="featured-project" data-reveal>
     <div class="featured-project__index" aria-hidden="true">{number}</div>
     <div class="featured-project__title">
-        <p class="project-kicker">{project.statusLabel} <span aria-hidden="true">·</span> {project.technology.join(' · ')}</p>
+        <p class="project-kicker">{project.statusLabel} <span aria-hidden="true">·</span> {project.technology?.join(' · ')}</p>
         <h3>{project.name}</h3>
         <p>{project.summary}</p>
     </div>
@@ -23,7 +23,7 @@ const hostname = project.links.live ? new URL(project.links.live).hostname.repla
         <p><span>Contribution</span>{project.contribution.join(' · ')}</p>
         {project.links.live && (
             <ButtonLink href={project.links.live} variant="text" external>
-                Visit {hostname}
+                {project.slug === 'scope' ? 'Visit SCOPE' : `Visit ${hostname}`}
             </ButtonLink>
         )}
     </div>

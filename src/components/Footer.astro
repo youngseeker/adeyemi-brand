@@ -1,6 +1,3 @@
----
-const year = new Date().getFullYear();
----
 <footer class="border-t border-gray-100 p-8 dark:border-gray-900">
 	<div class="mx-auto max-w-7xl">
 		<div class="grid grid-cols-2 gap-8 text-[10px] font-bold tracking-widest uppercase opacity-70 md:grid-cols-5">
@@ -11,10 +8,20 @@ const year = new Date().getFullYear();
 			<div><p class="mb-2 text-brandBlue italic">LinkedIn</p><a href="https://www.linkedin.com/in/adeyemi-adeniji/" target="_blank" rel="noreferrer" class="opacity-100 transition hover:text-brandBlue">PROFILE</a></div>
 		</div>
 		<div class="mt-6 border-t border-gray-100/30 pt-4 dark:border-gray-800/30">
-			<p class="text-[10px] text-gray-400">© Adeyemi Adeniji {year} • All rights reserved</p>
+			<p class="text-[10px] text-gray-400">© Adeyemi Adeniji <span data-current-year>{new Date().getFullYear()}</span> • All rights reserved</p>
 		</div>
 	</div>
 </footer>
+<script>
+	const updateCopyrightYear = () => {
+		document.querySelectorAll<HTMLElement>('[data-current-year]').forEach((element) => {
+			element.textContent = String(new Date().getFullYear());
+		});
+	};
+
+	updateCopyrightYear();
+	document.addEventListener('astro:page-load', updateCopyrightYear);
+</script>
 <script is:inline>
 	// Global small enhancements: mobile menu toggle and palette shortcut
 	(function () {

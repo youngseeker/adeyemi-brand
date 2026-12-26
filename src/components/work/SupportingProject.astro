@@ -13,7 +13,7 @@ const Heading = headingLevel;
         </div>
     )}
     <div>
-        <p class="project-kicker">{project.statusLabel}</p>
+        {project.statusLabel && <p class="project-kicker">{project.statusLabel}</p>}
         <Heading>{project.name}</Heading>
     </div>
     <p>{project.summary}</p>
